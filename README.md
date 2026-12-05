@@ -35,6 +35,8 @@ Keep Support provider-neutral: shared contracts, null defaults, integration help
 
 The package binds null capability resolvers by default. Concrete providers can replace those bindings without coupling domain packages to their implementations.
 
+Use `BackedEnumColumns` for forward migrations that constrain an existing status column to its backed enum. The migration checks existing values before changing the schema.
+
 ## Requirements
 
 - PHP 8.4+
@@ -73,6 +75,10 @@ Run the package checks from the project root:
 php artisan test --compact --testsuite=vendra-support
 composer stan
 ```
+
+## Boolean components
+
+Use `BooleanToggle` for editable form fields, `BooleanToggleColumn` for inline editing, and `BooleanIconEntry` or `BooleanIconColumn` to display boolean values. Keep resource-specific validation, permissions, and state updates on the consuming component.
 
 ## License
 
