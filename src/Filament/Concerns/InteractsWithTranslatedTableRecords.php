@@ -17,6 +17,10 @@ trait InteractsWithTranslatedTableRecords /** @phpstan-ignore trait.unused */
      */
     protected static function translatedAttribute(Model $record, string $attribute, Livewire $livewire): string
     {
+        if (! method_exists($record, 'getTranslation')) {
+            return '';
+        }
+
         $translation = $record->getTranslation($attribute, static::activeLocale($livewire));
 
         return is_string($translation) ? $translation : '';
@@ -26,7 +30,7 @@ trait InteractsWithTranslatedTableRecords /** @phpstan-ignore trait.unused */
     {
         $locale = data_get($livewire, 'activeLocale');
 
-        return is_string($locale) && '' !== $locale ? $locale : App::getLocale();
+        return is_string($locale) && $locale !== '' ? $locale : App::getLocale();
     }
 
     protected static function integerAttribute(Model $record, string $attribute): int

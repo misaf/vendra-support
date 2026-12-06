@@ -20,16 +20,33 @@ interface TenantResolver
      */
     public function modelClass(): string;
 
+    /**
+     * Get the tenant foreign key, such as `tenant_id`; never assume the name.
+     */
+    public function foreignKey(): string;
+
     public function findByKeyOrSlug(int|string $tenant): ?Model;
 
     public function makeCurrent(Model|int|string $tenant): bool;
 
     /**
-     * Run the callback within the given tenant's context, restoring the
-     * previous context afterwards. Runs the callback as-is when tenancy
-     * is disabled.
+     * Run the callback in the tenant's context, then restore the previous one.
+     *
+     * Runs the callback as-is when tenancy is disabled.
+     *
+     * @template TReturn
+     *
+     * @param  Closure(): TReturn  $callback
+     * @return TReturn
      */
     public function execute(Model|int|string $tenant, Closure $callback): mixed;
+
+    /**
+     * Run the callback in each tenant's context, then restore the previous one.
+     *
+     * Runs the callback once without a tenant when tenancy is disabled.
+     */
+    public function eachTenant(Closure $callback): void;
 
     /**
      * @return array<int, string>
